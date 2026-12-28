@@ -10,7 +10,7 @@ kubectl get configmap create-demo -o yaml
 `
 
 func main() {
-	err := demo.RunShellScript(basePath, script)
+	err := demo.RunShellScript(basePath, script, demo.RunWithBatRewrite())
 	if err != nil {
 		panic(err)
 	}

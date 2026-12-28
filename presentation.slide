@@ -121,6 +121,16 @@ carson@laptop talk-kubectl (⎈ |k3d-kubectl-demo:default) $ kubectl get pods
 
 .link https://github.com/jonmosco/kube-ps1 kube-ps1: https://github.com/jonmosco/kube-ps1
 
+## Cluster Info
+
+## kubectl api-resources
+
+.play internal/run/api-resources/run.go /START RUN /,/END RUN /
+
+## kubectl api-versions
+
+.play internal/run/api-versions/run.go /START RUN /,/END RUN /
+
 ## Command Rundown
 
 ## Terms
@@ -130,6 +140,20 @@ carson@laptop talk-kubectl (⎈ |k3d-kubectl-demo:default) $ kubectl get pods
 
 ## Basic Imperative Commands
 
+## kubectl run
+
+Create a single k8s pod.
+
+> Earlier versions of `kubectl run` used to to make Deployments but that was changed long ago.
+
+## kubectl run
+
+.play internal/run/run/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-run/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-run/run.go /START RUN /,/END RUN /
+
 ## kubectl create
 
 One-off creation of specific k8s resource/resources.
@@ -137,7 +161,6 @@ One-off creation of specific k8s resource/resources.
 ## kubectl create
 
 .play internal/run/create-help/run.go /START RUN /,/END RUN /
-
 
 ## kubectl create
 
@@ -151,9 +174,9 @@ One-off creation of specific k8s resource/resources.
 
 .play internal/run/yaml-create-file/run.go /START RUN /,/END RUN /
 
-## kubectl get
+## kubectl replace
 
-.play internal/run/get/run.go /START RUN /,/END RUN /
+TODO
 
 ## kubectl expose
 
@@ -165,18 +188,61 @@ Ooe-off creation of a k8s service for a deployment, service, replica set, replic
 
 .play internal/run/yaml-expose/run.go /START RUN /,/END RUN /
 
-## kubectl run
+## kubectl port-forward
 
-.play internal/run/run/run.go /START RUN /,/END RUN /
+TODO
 
-.play internal/run/yaml-run/run.go /START RUN /,/END RUN /
+## kubectl get
 
+.play internal/run/get/run.go /START RUN /,/END RUN /
+
+## kubectl get -- output
+
+.play internal/run/get-output-wide/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-output-name/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-output-jsonpath/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-output-go-template/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-output-columns/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-output-yaml/run.go /START RUN /,/END RUN /
+
+## kubectl get -- labels
+
+.play internal/run/get-labels-show/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-labels-column/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-labels-selector/run.go /START RUN /,/END RUN /
+
+.play internal/run/get-labels-pods/run.go /START RUN /,/END RUN /
+
+## kubectl get -- watch
+
+.play internal/run/get-watch/run.go /START RUN /,/END RUN /
+
+## kubectl describe
+
+TODO
+
+## kubectl explain
+
+TODO
+
+## get/describe/explain?
+
+TODO: Explain diff
+
+## kubectl exec
+
+TODO
 
 ## kubectl delete
 
 .play internal/run/delete/run.go /START RUN /,/END RUN /
-
-## Advanced Imperative Commands
 
 ## kubectl label
 
@@ -204,6 +270,10 @@ Ooe-off creation of a k8s service for a deployment, service, replica set, replic
 
 .play internal/run/yaml-rollout/run.go /START RUN /,/END RUN /
 
+## kubectl wait
+
+TODO
+
 ## kubectl scale
 
 .play internal/run/scale/run.go /START RUN /,/END RUN /
@@ -216,6 +286,10 @@ Ooe-off creation of a k8s service for a deployment, service, replica set, replic
 
 .play internal/run/yaml-autoscale/run.go /START RUN /,/END RUN /
 
+## kubectl events
+
+TODO
+
 ## Declarative Commands
 
 ## kubectl apply
@@ -225,3 +299,35 @@ Ooe-off creation of a k8s service for a deployment, service, replica set, replic
 ## kubectl edit
 
 .play internal/run/edit/run.go /START RUN /,/END RUN /
+
+## kubectl patch
+
+TODO
+
+## Cluster Node Admin
+
+- `kubectl certificate`
+- `kubetl cordon`
+- `kubetl uncordon`
+- `kubetl tain`
+- `kubetl drain`
+
+## Debug Commands
+
+- `kubectl debug` - brief, this is a whole talk by itself
+
+## Plugins
+
+- `kubectl plugin` - explain ecosystem and examples
+
+## Other More Rare Commands
+
+- `kubectl top`
+- `kubectl attach`
+- `kubectl cp`
+- `kubectl auth`
+- `kubectl completion`
+- `kubectl proxy`
+- `kubectl diff`
+- `kubectl kustomize` / `kubectl apply -k`
+- `kubectl kuberc`

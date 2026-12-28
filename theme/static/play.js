@@ -32,27 +32,33 @@ function initPlayground(transport) {
     var outpre = document.createElement('pre');
     var running;
 
-    if ($ && $(output).resizable) {
-      $(output).resizable({
-        handles: 'n,w,nw',
-        minHeight: 27,
-        minWidth: 135,
-        maxHeight: 608,
-        maxWidth: 990,
-      });
-    }
-
     function onKill() {
       if (running) running.Kill();
       if (window.notesEnabled) updatePlayStorage('onKill', index);
     }
 
-    function onRun(e) {
+    var lastFull = false;
+
+    // The output is either in the bottom half of the slide or attached to <body> to fill the whole screen
+    function place(full) {
+      lastFull = full;
+      if (full) {
+        output.classList.add('fullscreen');
+        document.body.appendChild(output);
+      } else {
+        output.classList.remove('fullscreen');
+        code.parentNode.insertBefore(output, button.nextSibling);
+      }
+    }
+
+    // full is undefined for the notes handlers and the in-output Run button, which reuse the last mode
+    function onRun(e, full) {
       var sk = e.shiftKey || localStorage.getItem('play-shiftKey') === 'true';
       if (running) running.Kill();
+      place(full === undefined ? lastFull : full);
       output.style.display = 'block';
       outpre.textContent = '';
-      run1.style.display = 'none';
+      button.style.display = 'none';
       var options = { Race: sk };
       running = transport.Run(text(code), PlaygroundOutput(outpre), options);
       if (window.notesEnabled) updatePlayStorage('onRun', index, e);
@@ -61,7 +67,7 @@ function initPlayground(transport) {
     function onClose() {
       if (running) running.Kill();
       output.style.display = 'none';
-      run1.style.display = 'inline-block';
+      button.style.display = '';
       if (window.notesEnabled) updatePlayStorage('onClose', index);
     }
 
@@ -74,11 +80,18 @@ function initPlayground(transport) {
     var run1 = document.createElement('button');
     run1.textContent = 'Run';
     run1.className = 'run';
-    run1.addEventListener('click', onRun, false);
+    run1.addEventListener('click', function(e) { onRun(e, false); }, false);
+    var runFull = document.createElement('button');
+    runFull.className = 'run run-full';
+    runFull.title = 'Run fullscreen';
+    runFull.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg>';
+    runFull.addEventListener('click', function(e) { onRun(e, true); }, false);
     var run2 = document.createElement('button');
     run2.className = 'run';
     run2.textContent = 'Run';
-    run2.addEventListener('click', onRun, false);
+    run2.addEventListener('click', function(e) { onRun(e); }, false);
     var kill = document.createElement('button');
     kill.className = 'kill';
     kill.textContent = 'Kill';
@@ -90,6 +103,7 @@ function initPlayground(transport) {
 
     var button = document.createElement('div');
     button.classList.add('buttons');
+    button.appendChild(runFull);
     button.appendChild(run1);
     // Hack to simulate insertAfter
     code.parentNode.insertBefore(button, code.nextSibling);
@@ -104,7 +118,22 @@ function initPlayground(transport) {
     output.appendChild(buttons);
     output.appendChild(outpre);
     output.style.display = 'none';
-    code.parentNode.insertBefore(output, button.nextSibling);
+    // not attached anywhere until the first run, see place()
+
+    // Escape closes the output, and so does navigating to another slide
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && output.style.display === 'block') onClose();
+    });
+    // right click anywhere closes it too, instead of opening the browser menu
+    document.addEventListener('contextmenu', function(e) {
+      if (output.style.display === 'block') {
+        e.preventDefault();
+        onClose();
+      }
+    });
+    window.addEventListener('hashchange', function() {
+      if (output.style.display === 'block') onClose();
+    });
   }
 
   var play = document.querySelectorAll('div.playground');

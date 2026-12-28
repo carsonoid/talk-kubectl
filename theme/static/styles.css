@@ -444,22 +444,28 @@ pre {
   outline: 0px solid transparent;
 }
 div.playground {
-  position: relative;
+  /* static so div.output is positioned against the slide (article), not the code block */
+  position: static;
 }
+/* Run: output covers the bottom half of the slide */
 div.output {
   position: absolute;
-  left: 0; /* customization */
-  top: 20%; /* customization */
-  right: 0; /* customization */
-  bottom: 40px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  box-sizing: border-box;
   background: #202020;
-  padding: 5px 10px;
+  padding: 10px 20px;
   z-index: 2;
-
-  border-radius: 10px;
-  -o-border-radius: 10px;
-  -moz-border-radius: 10px;
-  -webkit-border-radius: 10px;
+}
+/* Fullscreen run: play.js moves div.output to <body> so it covers the whole screen, outside the scaled slide */
+div.output.fullscreen {
+  position: fixed;
+  top: 0;
+  height: auto;
+  padding: 20px 30px;
+  z-index: 1000;
 }
 div.output pre {
   margin: 0;
@@ -469,6 +475,20 @@ div.output pre {
   width: 100%;
   height: 100%;
   overflow: auto;
+  font-size: 18px;
+  /* the global pre rule uses line-height: 24px and letter-spacing: -1px, which is too tight here */
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+div.output.fullscreen pre {
+  font-size: 24px;
+}
+button.run-full {
+  /* keep the icon the same height as the Run text button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
 }
 div.output .stdout,
 div.output pre {
