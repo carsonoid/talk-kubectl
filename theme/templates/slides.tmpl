@@ -51,7 +51,11 @@
       // limit auto-detection of unlabeled .code/.play blocks so shell scripts are not guessed as something else
       hljs.configure({languages: ['bash', 'go', 'yaml']});
       document.querySelectorAll('div.code pre').forEach((block) => {
-        hljs.highlightBlock(block);
+        // every .play block in this deck is a shell script, so skip auto-detection for them
+        if (block.closest('div.playground')) {
+          block.classList.add('language-bash');
+        }
+        hljs.highlightElement(block);
       });
       // fenced blocks in slide text, rendered as <pre><code class="language-x">
       document.querySelectorAll('pre > code[class*="language-"]').forEach((block) => {

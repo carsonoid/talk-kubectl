@@ -24,7 +24,7 @@ You can also get a specific version:
 
 ## Check the version
 
-.play internal/run/version-client/run.go /START RUN /,/END RUN /
+.play internal/run/version/run.go /START RUN /,/END RUN /
 
 ## Step 1: You need a Kubernetes Cluster
 
@@ -39,24 +39,28 @@ work on all hosts. For a more complete cluster remove that flag or follow the **
 
 ## Local Via `k3d`
 
-If you want to run multiple clusters or just prefer extra isolation check out `k3d`.
-Which exists to simply manage isolated cluters via `k3s` inside a docker container.
+If you want to run multiple clusters or just prefer extra isolation check out `k3d`. Which helps
+you manage k3s k8s clusters using a `docker` compatible API.
 
 Install it with the official script:
 
 .play internal/run/k3d-install/run.go /START RUN /,/END RUN /
 
-Then create a cluster:
+## Local Via `k3d`
+
+Then create a cluster (or many!):
 
 .play internal/run/setup/run.go /START RUN /,/END RUN /
 
-> `k3d` requires access to a `docker` compatible API but is simpler to manage.
-
-## Check the version
-
-.play internal/run/version-client/run.go /START RUN /,/END RUN /
-
 ## Which API is `kubectl` going to use?
+
+## Check current config
+
+.play internal/run/cluster-info/run.go /START RUN /,/END RUN /
+
+.play internal/run/version/run.go /START RUN /,/END RUN /
+
+## But didn't we make 3?
 
 ##
 
@@ -65,7 +69,6 @@ Then create a cluster:
 .link https://link.excalidraw.com/p/readonly/Fb062vCczE69R3bU9PKh Excalidraw diagram: https://link.excalidraw.com/p/readonly/Fb062vCczE69R3bU9PKh
 
 > See `resources` in repo for offline slides.
-
 
 ## Context Commands
 
@@ -118,70 +121,107 @@ carson@laptop talk-kubectl (⎈ |k3d-kubectl-demo:default) $ kubectl get pods
 
 .link https://github.com/jonmosco/kube-ps1 kube-ps1: https://github.com/jonmosco/kube-ps1
 
-## Version
-
-.play internal/run/version/run.go /START RUN /,/END RUN /
+## Command Rundown
 
 ## Terms
 
-## Imperative
-
--
-
-## Declarative
-
--
+- Imperative:  You will do exactly this
+- Declarative: This is what I want to be true, make is so
 
 ## Basic Imperative Commands
 
-## create
+## kubectl create
+
+One-off creation of specific k8s resource/resources.
+
+## kubectl create
+
+.play internal/run/create-help/run.go /START RUN /,/END RUN /
+
+
+## kubectl create
 
 .play internal/run/create/run.go /START RUN /,/END RUN /
 
-## expose
+.play internal/run/yaml-create/run.go /START RUN /,/END RUN /
 
-.play internal/run/expose/run.go /START RUN /,/END RUN /
+## kubectl create
 
-## run
+.play internal/run/create-file/run.go /START RUN /,/END RUN /
 
-.play internal/run/run/run.go /START RUN /,/END RUN /
+.play internal/run/yaml-create-file/run.go /START RUN /,/END RUN /
 
-## get
+## kubectl get
 
 .play internal/run/get/run.go /START RUN /,/END RUN /
 
-## delete
+## kubectl expose
+
+Ooe-off creation of a k8s service for a deployment, service, replica set, replication controller or pod.
+
+## kubectl expose
+
+.play internal/run/expose/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-expose/run.go /START RUN /,/END RUN /
+
+## kubectl run
+
+.play internal/run/run/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-run/run.go /START RUN /,/END RUN /
+
+
+## kubectl delete
 
 .play internal/run/delete/run.go /START RUN /,/END RUN /
 
 ## Advanced Imperative Commands
 
-## rollout
-
-.play internal/run/rollout/run.go /START RUN /,/END RUN /
-
-## scale
-
-.play internal/run/scale/run.go /START RUN /,/END RUN /
-
-## autoscale
-
-.play internal/run/autoscale/run.go /START RUN /,/END RUN /
-
-## label
+## kubectl label
 
 .play internal/run/label/run.go /START RUN /,/END RUN /
 
-## annotate
+.play internal/run/yaml-label/run.go /START RUN /,/END RUN /
+
+## kubectl annotate
 
 .play internal/run/annotate/run.go /START RUN /,/END RUN /
 
+.play internal/run/yaml-annotate/run.go /START RUN /,/END RUN /
+
+## kubectl set
+
+.play internal/run/set/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-set/run.go /START RUN /,/END RUN /
+
+## kubectl rollout
+
+.play internal/run/rollout-help/run.go /START RUN /,/END RUN /
+
+.play internal/run/rollout/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-rollout/run.go /START RUN /,/END RUN /
+
+## kubectl scale
+
+.play internal/run/scale/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-scale/run.go /START RUN /,/END RUN /
+
+## kubectl autoscale
+
+.play internal/run/autoscale/run.go /START RUN /,/END RUN /
+
+.play internal/run/yaml-autoscale/run.go /START RUN /,/END RUN /
+
 ## Declarative Commands
 
-## apply
+## kubectl apply
 
 .play internal/run/apply/run.go /START RUN /,/END RUN /
 
-## edit
+## kubectl edit
 
 .play internal/run/edit/run.go /START RUN /,/END RUN /

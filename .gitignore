@@ -4,3 +4,5 @@ kubeconfig*
 .bin
 kubectl
 bin
+internal/run/create-file/configmap.yaml
+internal/run/apply/configmap.yaml

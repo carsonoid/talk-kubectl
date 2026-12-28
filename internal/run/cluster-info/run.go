@@ -2,10 +2,10 @@ package main
 
 import "github.com/carsonoid/talk-kubectl/internal/demo"
 
-const basePath = `./internal/run/version-client/`
+const basePath = `./internal/run/cluster-info/`
 const script = `
 # START RUN OMIT
-kubectl version
+kubectl cluster-info
 # END RUN OMIT
 `
 

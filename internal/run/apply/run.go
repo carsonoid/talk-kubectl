@@ -5,7 +5,8 @@ import "github.com/carsonoid/talk-kubectl/internal/demo"
 const basePath = `./internal/run/apply/`
 const script = `
 # START RUN OMIT
-kubectl apply -f - <<YAML
+# write the manifest to a file
+cat > configmap.yaml <<YAML
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -13,6 +14,8 @@ metadata:
 data:
   key: value
 YAML
+
+kubectl apply -f configmap.yaml
 # END RUN OMIT
 `
 
