@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Build present first and exec it directly. `go run` puts GOROOT/bin at the front of PATH for the
+# program it runs, which bypasses the ./go wrapper that play snippets need.
+GOBIN=$PWD/.bin go install golang.org/x/tools/cmd/present@v0.21.0 || exit 1
+
+export GO_ORIG_BIN=$(which go)
+export PATH=$PWD:$PATH
+export REPO_DIR=$PWD
+exec .bin/present -base=theme -use_playground=false "$@"

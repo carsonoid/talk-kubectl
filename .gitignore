@@ -1,0 +1,6 @@
+tmp.sh
+*.tar
+kubeconfig*
+.bin
+kubectl
+bin

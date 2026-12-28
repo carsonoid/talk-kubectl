@@ -1,0 +1,187 @@
+# kubectl
+
+Carson Anderson
+DevX-O / Principal Engineer, Weave
+@carson_ops
+
+https://github.com/carsonoid/talk-kubectl
+
+## Step 0: You need `kubectl`
+
+## Install
+
+Kubernetes is written in Go and one side-effect is that installing the CLI is as simple as getting a single binary.
+
+You can often get it from your package manager but the simplest way to get the latest version is with a curl:
+
+.play internal/run/install-latest/run.go /START RUN /,/END RUN /
+
+You can also get a specific version:
+
+.play internal/run/install-pinned/run.go /START RUN /,/END RUN /
+
+.link https://kubernetes.io/docs/tasks/tools/#kubectl Install docs: https://kubernetes.io/docs/tasks/tools/#kubectl
+
+## Check the version
+
+.play internal/run/version-client/run.go /START RUN /,/END RUN /
+
+## Step 1: You need a Kubernetes Cluster
+
+## Local Via `k3s`
+
+For most basic experimentation `k3s` is the simplest and fastest way to get a local cluster running locally.
+
+.play internal/run/k3s/run.go /START RUN /,/END RUN /
+
+> For simplicity the script above uses `--rootless` but that is still experimental, has drawbacks, and may not
+work on all hosts. For a more complete cluster remove that flag or follow the **next slide**
+
+## Local Via `k3d`
+
+If you want to run multiple clusters or just prefer extra isolation check out `k3d`.
+Which exists to simply manage isolated cluters via `k3s` inside a docker container.
+
+Install it with the official script:
+
+.play internal/run/k3d-install/run.go /START RUN /,/END RUN /
+
+Then create a cluster:
+
+.play internal/run/setup/run.go /START RUN /,/END RUN /
+
+> `k3d` requires access to a `docker` compatible API but is simpler to manage.
+
+## Check the version
+
+.play internal/run/version-client/run.go /START RUN /,/END RUN /
+
+## Which API is `kubectl` going to use?
+
+##
+
+.iframe https://link.excalidraw.com/p/readonly/Fb062vCczE69R3bU9PKh 400 1000
+
+.link https://link.excalidraw.com/p/readonly/Fb062vCczE69R3bU9PKh Excalidraw diagram: https://link.excalidraw.com/p/readonly/Fb062vCczE69R3bU9PKh
+
+> See `resources` in repo for offline slides.
+
+
+## Context Commands
+
+##
+
+.play internal/run/context-view/run.go /START RUN /,/END RUN /
+
+.play internal/run/context-get/run.go /START RUN /,/END RUN /
+
+.play internal/run/context-current/run.go /START RUN /,/END RUN /
+
+.play internal/run/context-use/run.go /START RUN /,/END RUN /
+
+.play internal/run/context-namespace/run.go /START RUN /,/END RUN /
+
+## Context: Bonus tools
+
+## `kubectx`
+
+Fast switching between contexts (`kubectx`) and namespaces (`kubens`):
+
+.code snippets/kubectx-install.sh
+
+Usage:
+
+.code snippets/kubectx-usage.sh
+
+> I personally prefer to alias this to `ktx` as it is easier to type ;)
+
+.link https://github.com/ahmetb/kubectx kubectx: https://github.com/ahmetb/kubectx
+
+## `kube-ps1`
+
+Shows the current context and namespace in your shell prompt so you always know where commands will run.
+
+.code snippets/kube-ps1-install.sh
+
+Setup:
+
+.code snippets/kube-ps1-setup.sh
+
+Example prompt:
+
+```kubeprompt
+carson@laptop talk-kubectl (⎈ |k3d-kubectl-demo:default) $ kubectl get pods
+^-----default PS1-------^     ^                ^     ^
+             current ctx name |----------------|     |
+                          current ctx namespace|-----|
+```
+
+.link https://github.com/jonmosco/kube-ps1 kube-ps1: https://github.com/jonmosco/kube-ps1
+
+## Version
+
+.play internal/run/version/run.go /START RUN /,/END RUN /
+
+## Terms
+
+## Imperative
+
+-
+
+## Declarative
+
+-
+
+## Basic Imperative Commands
+
+## create
+
+.play internal/run/create/run.go /START RUN /,/END RUN /
+
+## expose
+
+.play internal/run/expose/run.go /START RUN /,/END RUN /
+
+## run
+
+.play internal/run/run/run.go /START RUN /,/END RUN /
+
+## get
+
+.play internal/run/get/run.go /START RUN /,/END RUN /
+
+## delete
+
+.play internal/run/delete/run.go /START RUN /,/END RUN /
+
+## Advanced Imperative Commands
+
+## rollout
+
+.play internal/run/rollout/run.go /START RUN /,/END RUN /
+
+## scale
+
+.play internal/run/scale/run.go /START RUN /,/END RUN /
+
+## autoscale
+
+.play internal/run/autoscale/run.go /START RUN /,/END RUN /
+
+## label
+
+.play internal/run/label/run.go /START RUN /,/END RUN /
+
+## annotate
+
+.play internal/run/annotate/run.go /START RUN /,/END RUN /
+
+## Declarative Commands
+
+## apply
+
+.play internal/run/apply/run.go /START RUN /,/END RUN /
+
+## edit
+
+.play internal/run/edit/run.go /START RUN /,/END RUN /
